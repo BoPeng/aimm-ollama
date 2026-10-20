@@ -57,16 +57,30 @@ Besides the options of every `[ai.*]` section (`model`, `base_url`, `timeout`,
 - `api_key` is not needed. Only for an Ollama behind a proxy that asks for one; by default
   the environment variable `OLLAMA_API_KEY`, as for Ollama's own clients.
 
+## With `aimm configure`
+
+With [aimm-configure](https://github.com/unitysvc-labs/aimm-configure) installed, the configure
+chat knows how to set up Ollama, and asks the server with two tools:
+
+- `ollama.list_models`: the models the server has (`ollama list`), with their size and date,
+  and whether they read images.
+- `ollama.show_model`: whether a model reads images (aimm sends the listing's photo, so one
+  that does is best), and its size and context length.
+
+Both only read from the server; the chat sets what they find with your approval.
+
 ## Development
 
 ```bash
 uv venv .venv
-uv pip install -p .venv/bin/python --no-sources -e ../aimm -e . pytest pytest-asyncio mypy
+uv pip install -p .venv/bin/python --no-sources -e ../aimm -e ../aimm-configure -e . pytest pytest-asyncio mypy
 .venv/bin/python -m pytest
 ```
 
 The tests use no network: they fake the `openai` package's client, which talks to Ollama's
-OpenAI-compatible API. To rate one listing with a real Ollama, name a model you have pulled:
+OpenAI-compatible API, and the server's own API for the configure tools. aimm-configure is
+needed only for the test of the tools through it (skipped without it). To rate one listing with a real Ollama, and run the configure tools against it, name a model
+you have pulled:
 
 ```bash
 AIMM_OLLAMA_LIVE_MODEL=gemma3 .venv/bin/python -m pytest tests/test_live.py -s

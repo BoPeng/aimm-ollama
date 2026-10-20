@@ -13,7 +13,7 @@ import ipaddress
 import os
 import urllib.parse
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Mapping, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
 
 from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
 from ai_marketplace_monitor.utils import hilight
@@ -172,12 +172,24 @@ class OllamaBackend(AIBackend):
             ),
         }
 
+    @classmethod
+    def playbook(cls: Type["OllamaBackend"], kind: str) -> str:
+        """How the configure chat sets up an Ollama section."""
+        from .configure import PLAYBOOK
+
+        return PLAYBOOK if kind == "ai" else ""
+
+    @classmethod
+    def configure_tools(cls: Type["OllamaBackend"], provider: str) -> List[Dict[str, Any]]:
+        """The configure chat's tools that ask the Ollama server (see configure.py)."""
+        from .configure import configure_tools
+
+        return configure_tools()
+
     @property
     def host(self: "OllamaBackend") -> str:
         """The Ollama server: the section's base_url, else OLLAMA_HOST, else this computer."""
-        if self.config.base_url:
-            return self.config.base_url
-        return ollama_host(os.environ.get(HOST_ENV))
+        return ollama_host(self.config.base_url or os.environ.get(HOST_ENV))
 
     @property
     def base_url(self: "OllamaBackend") -> str:
