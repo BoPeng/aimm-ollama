@@ -6,19 +6,19 @@ readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0-or-later" }
-keywords = ["ai-marketplace-monitor", "aimm", "ollama", "local", "self-hosted"]
+keywords = ["aimm-core", "aimm", "ollama", "local", "self-hosted"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
   "Programming Language :: Python :: 3",
 ]
 # the openai package is the client of Ollama's OpenAI-compatible API: no OpenAI account
-dependencies = ["ai-marketplace-monitor>=1.0.0.dev0,<2", "openai>=1.40"]
+dependencies = ["aimm-core>=0.1.0,<1", "openai>=1.40"]
 
 [project.urls]
 Homepage = "https://github.com/BoPeng/aimm-ollama"
 
-[project.entry-points."ai_marketplace_monitor.ai"]
+[project.entry-points."aimm_core.ai"]
 ollama = "aimm_ollama:OllamaBackend"
 
 [build-system]
@@ -31,7 +31,7 @@ dev = ["pytest>=8", "pytest-asyncio>=1.1.0", "mypy>=1.10", "aimm-configure>=0.1.
 
 [tool.uv.sources]
 # develop against the core in the sibling checkout
-ai-marketplace-monitor = { path = "../aimm", editable = true }
+aimm-core = { path = "../aimm-core", editable = true }
 aimm-configure = { path = "../aimm-configure", editable = true }
 
 [tool.pytest.ini_options]
@@ -100,7 +100,7 @@ unfixable = [
 
 [tool.ruff.lint.isort]
 known-first-party = ["aimm_ollama"]
-known-third-party = ["ai_marketplace_monitor"]
+known-third-party = ["aimm_core"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"

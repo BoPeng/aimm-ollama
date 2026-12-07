@@ -10,9 +10,9 @@ import os
 
 import pytest
 import requests  # type: ignore
-from ai_marketplace_monitor.ai import ai_backend_class, ai_section
-from ai_marketplace_monitor.marketplaces.base import ItemConfig, MarketplaceConfig
-from ai_marketplace_monitor.testing import demo_listing
+from aimm_core.ai import ai_backend_class, ai_section
+from aimm_core.marketplaces.base import ItemConfig, MarketplaceConfig
+from aimm_core.testing import demo_listing
 
 from aimm_ollama.ai import ollama_host
 from aimm_ollama.configure import list_models, show_model
