@@ -59,7 +59,7 @@ Besides the options of every `[ai.*]` section (`model`, `base_url`, `timeout`,
 
 ## With `aimm configure`
 
-With [aimm-configure](https://github.com/unitysvc-labs/aimm-configure) installed, the configure
+With [aimm-configure](https://github.com/BoPeng/aimm-configure) installed, the configure
 chat knows how to set up Ollama, and asks the server with two tools:
 
 - `ollama.list_models`: the models the server has (`ollama list`), with their size and date,
