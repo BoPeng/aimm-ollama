@@ -15,13 +15,13 @@ import urllib.parse
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
 
-from ai_marketplace_monitor.ai import AIBackend, AIConfig, ListingImage
-from ai_marketplace_monitor.utils import hilight
+from aimm_core.ai import AIBackend, AIConfig, ListingImage
+from aimm_core.utils import hilight
 
 if TYPE_CHECKING:
     from openai import OpenAI
 
-PROJECT_URL = "https://github.com/BoPeng/ai-marketplace-monitor"
+PROJECT_URL = "https://github.com/BoPeng/aimm-core"
 # where Ollama listens unless told otherwise
 DEFAULT_HOST = "http://127.0.0.1:11434"
 DEFAULT_PORT = 11434
