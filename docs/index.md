@@ -24,4 +24,4 @@ shows will do; a larger one rates better, a smaller one faster.
 
 ## What it provides
 
-- [AI service](ai.md): how to set it up and its options
+- [AI service](ai.md): rate listings with models on your own computer: setting up Ollama, and its options
