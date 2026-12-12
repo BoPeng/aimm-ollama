@@ -1,6 +1,6 @@
 [project]
 name = "aimm-ollama"
-version = "0.1.0"
+version = "0.1.1"
 description = "Ollama, AI models on your own computer, for AI Marketplace Monitor"
 readme = "README.md"
 authors = [{ name = "Bo Peng", email = "ben.bob@gmail.com" }]
@@ -17,6 +17,7 @@ dependencies = ["aimm-core>=0.1.0,<1", "openai>=1.40"]
 
 [project.urls]
 Homepage = "https://github.com/BoPeng/aimm-ollama"
+Documentation = "https://ai-marketplace-monitor.readthedocs.io/en/latest/modular/aimm-ollama/index.html"
 
 [project.entry-points."aimm_core.ai"]
 ollama = "aimm_ollama:OllamaBackend"
