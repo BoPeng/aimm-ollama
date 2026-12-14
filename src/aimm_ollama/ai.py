@@ -13,7 +13,7 @@ import ipaddress
 import os
 import urllib.parse
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Type
+from typing import TYPE_CHECKING, Any, ClassVar, Dict, List, Mapping, Sequence, Type
 
 from aimm_core.ai import AIBackend, AIConfig, ListingImage
 from aimm_core.utils import hilight
@@ -131,6 +131,8 @@ class OllamaBackend(AIBackend):
     # Ollama serves the models the user has pulled: the section names one
     default_model: ClassVar[str | None] = None
     provider: ClassVar[str] = "ollama"
+    # `use_images = 3` sends up to three photos: one image_url part for each
+    multiple_images = True
     config: OllamaConfig
     client: "OpenAI | None"
 
@@ -238,13 +240,17 @@ class OllamaBackend(AIBackend):
         prompt: str,
         image: ListingImage | None = None,
         timeout: float | None = None,
+        images: Sequence[ListingImage] = (),
     ) -> str:
         assert self.client is not None
         content: Any = prompt
         if image is not None:
             content = [
                 {"type": "text", "text": prompt},
-                {"type": "image_url", "image_url": {"url": image.data_url}},
+                *(
+                    {"type": "image_url", "image_url": {"url": x.data_url}}
+                    for x in (image, *images)
+                ),
             ]
         try:
             response: Any = self.client.chat.completions.create(

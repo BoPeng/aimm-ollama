@@ -237,6 +237,18 @@ def test_a_request_with_the_photo(clients: List[FakeOpenAI]) -> None:
     ]
 
 
+def test_use_images_a_number_sends_that_many_photos(
+    clients: List[FakeOpenAI], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(core_ai, "fetch_listing_image", lambda url, max_side: PHOTO)
+    ai = backend(use_images=2)
+    listing = demo_listing("1", "Trek", image="https://demo.example/1.jpg")
+    listing.images = [f"https://demo.example/{i}.jpg" for i in (1, 2, 3)]
+    ai.evaluate(listing, ITEM, MARKET)
+    content = clients[0].requests[0]["messages"][1]["content"]
+    assert [part["type"] for part in content] == ["text", "image_url", "image_url"]
+
+
 def test_token_usage_is_reported(clients: List[FakeOpenAI]) -> None:
     ai = backend()
     ai.connect()
